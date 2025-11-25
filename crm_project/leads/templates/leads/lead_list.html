@@ -1,0 +1,38 @@
+{% extends 'leads/base.html' %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between mb-3">
+    <h2>All Leads</h2>
+    <a href="{% url 'lead-create' %}" class="btn btn-primary">+ Add Lead</a>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Company</th>
+        <th>Status</th>
+        <th>Assigned</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lead in leads %}
+        <tr>
+          <td><a href="{% url 'lead-detail' lead.pk %}">{{ lead.name }}</a></td>
+          <td>{{ lead.email }}</td>
+          <td>{{ lead.company }}</td>
+          <td>{{ lead.get_status_display }}</td>
+          <td>{{ lead.assigned_to }}</td>
+          <td>
+            <a href="{% url 'lead-update' lead.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <a href="{% url 'lead-delete' lead.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center">No leads yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
